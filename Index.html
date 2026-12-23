@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Surprise ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff1744, #a80038);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+.container {
+  text-align: center;
+  padding: 25px;
+  width: 90%;
+  max-width: 420px;
+  background: #ffffff20;
+  backdrop-filter: blur(12px);
+  border: 1px solid #ffffff55;
+  border-radius: 25px;
+  box-shadow: 0 10px 40px #65001e55;
+  position: relative;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 85px;
+  animation: beat 1s infinite;
+}
+
+h1 {
+  margin: 15px 0;
+  font-size: 28px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 25px;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #e60035;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#message {
+  display: none;
+  margin-top: 22px;
+  animation: appear 1s ease;
+}
+
+.floating {
+  position: absolute;
+  bottom: -50px;
+  font-size: 25px;
+  animation: float 7s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="heart">❤️</div>
+
+  <h1>A Special Surprise</h1>
+
+  <p>
+    Sometimes a little surprise
+    can make an ordinary day special.
+  </p>
+
+  <button onclick="showMessage()">
+    Open Your Surprise ❤️
+  </button>
+
+  <div id="message">
+    <h2>✨ You Are Special ✨</h2>
+    <p>
+      Keep smiling and keep shining.
+      You deserve all the happiness!
+    </p>
+    <div style="font-size:35px;margin-top:15px">
+      ❤️ 💖 ❤️
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showMessage() {
+  document.getElementById("message").style.display = "block";
+  document.querySelector("button").style.display = "none";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration =
+    (4 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
